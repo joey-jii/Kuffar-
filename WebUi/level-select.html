@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KUFFAR: HATE ON SCHOLARS</title>
+<style>
+  :root {
+    --night: #07060b;
+    --stone: #2a2733;
+    --bone: #cfc9bd;
+    --blood: #9d101f;
+    --size: clamp(110px, 20vmin, 180px);   /* size of all three level buttons */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5vh;
+    padding: 90px 16px 40px;
+    color: var(--bone);
+    font-family: Georgia, serif;
+    background:
+      radial-gradient(ellipse at 50% 110%, rgba(157,16,31,.38), transparent 55%),
+      radial-gradient(circle at 50% 30%, #252238, var(--night) 70%);
+    background-attachment: fixed;
+  }
+  /* cathedral rose window behind everything */
+  .rose {
+    position: fixed; top: 50%; left: 50%;
+    width: 130vmin; height: 130vmin;
+    transform: translate(-50%, -50%);
+    fill: none; stroke: #8a83a8; stroke-width: .5; opacity: .2;
+    pointer-events: none;
+  }
+  h1, .back, .trail { position: relative; z-index: 1; }
+  h1 {
+    font-weight: 400; text-align: center;
+    font-size: clamp(2.2rem, 8vmin, 4.6rem);
+    text-shadow: 0 0 22px var(--blood), 0 4px 0 #000;
+  }
+  .back {
+    position: fixed; top: 18px; left: 18px; z-index: 2;
+    padding: 8px 20px;
+    border: 1px solid var(--bone); outline: 3px solid var(--stone);
+    background: #100e16; color: var(--bone);
+    text-decoration: none; font-size: 1.25rem;
+  }
+  .back:hover, .back:focus-visible { background: var(--blood); }
+
+  .trail { display: flex; align-items: center; }
+  /* chain between the arches */
+  .path {
+    width: 6vw; height: 14px;
+    background: repeating-linear-gradient(90deg, #77718a 0 16px, transparent 16px 20px, #4b4659 20px 28px, transparent 28px 32px);
+    border-radius: 7px;
+  }
+  /* pointed gothic arch around each level */
+  .stop {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    width: calc(var(--size) + 44px);
+    padding: calc(var(--size) * .45) 0 14px;
+    background: linear-gradient(#35303f, #0d0b12);
+    clip-path: polygon(50% 0, 66% 4%, 80% 10%, 91% 18%, 97% 27%, 100% 37%, 100% 100%, 0 100%, 0 37%, 3% 27%, 9% 18%, 20% 10%, 34% 4%);
+    font-size: 1.7rem;
+  }
+  .stop span::before, .stop span::after { content: "\2720"; margin: 0 8px; font-size: .7em; color: var(--blood); }
+
+  .level {
+    position: relative;
+    width: var(--size); height: var(--size);
+    border-radius: 50%;
+    border: 6px ridge #8d879c;
+    overflow: hidden;
+    background: radial-gradient(circle, #3a1018, #0b080d);
+    color: var(--bone);
+    font: calc(var(--size) * .5) Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 0 0 4px #000, 0 0 26px rgba(157,16,31,.7);
+    transition: transform .15s, box-shadow .15s;
+  }
+  /* any image size or shape is cropped to fill the circle */
+  .level img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .level:not(:disabled):hover { transform: scale(1.07); box-shadow: 0 0 0 4px #000, 0 0 48px #e0243a; }
+  .level:focus-visible { outline: 3px solid var(--bone); outline-offset: 6px; }
+  .level:disabled { cursor: not-allowed; box-shadow: 0 0 0 4px #000; }
+  .level:disabled img { filter: grayscale(1) brightness(.4); }
+  .level:disabled::after {
+    content: "\1F512";
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    background: rgba(3,2,6,.6);
+    font-size: calc(var(--size) * .3);
+  }
+  @media (max-width: 760px) {
+    .trail { flex-direction: column; }
+    .path { width: 34px; height: 14px; transform: rotate(90deg); margin: 10px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .level { transition: none; } }
+  .stop span { display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre-line; font-size: 1.3rem; }
+</style>
+  <script type="module" crossorigin src="../assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <link rel="stylesheet" crossorigin href="../assets/level-select-DbnAxdem.css">
+</head>
+<body>
+  <svg class="rose" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="22"/><g transform="rotate(0 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(30 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(60 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(90 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(120 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(150 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(180 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(210 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(240 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(270 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(300 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g><g transform="rotate(330 100 100)"><path d="M100 100C82 70 82 42 100 22C118 42 118 70 100 100Z"/><circle cx="100" cy="14" r="7"/></g></svg>
+
+  <a class="back" href="homepage.html">Go back</a>
+  <h1>A KUFFAR'S EVOLUTION</h1>
+
+  <main class="trail">
+    <div class="stop">
+      <button class="level" data-level="1">1<img src="../assets/level1-D6QkJgfC.png" alt="" onerror="this.remove()"></button>
+      <span>HIJABI 
+        FOID</span>
+    </div>
+    <div class="path"></div>
+    <div class="stop">
+      <button class="level" data-level="2">2<img src="../assets/level2-PrYJcWxJ.png" alt="" onerror="this.remove()"></button>
+      <span>HADITH DISBELIEVER</span>
+    </div>
+    <div class="path"></div>
+    <div class="stop">
+      <button class="level" data-level="3">3<img src="../assets/level3-DkiSo6d-.png" alt="" onerror="this.remove()"></button>
+      <span>QURAN 
+        DISBELIEVER</span>
+    </div>
+  </main>
+
+<script>
+  // Highest level the player may open. Starts at 1.
+  function unlocked() {
+    try { return Number(localStorage.getItem('mazeUnlocked')) || 1; }
+    catch (e) { return 1; }
+  }
+
+  function refresh() {
+    document.querySelectorAll('.level').forEach(button => {
+      const n = Number(button.dataset.level);
+      button.disabled = n > unlocked();
+      button.setAttribute('aria-label', 'Level ' + n + (button.disabled ? ', locked' : ''));
+    });
+  }
+
+  document.querySelectorAll('.level').forEach(button => {
+    button.addEventListener('click', () => {
+      location.href = 'level' + button.dataset.level + '.html';
+    });
+  });
+
+  // also runs when the player returns with the browser's Back button
+  window.addEventListener('pageshow', refresh);
+</script>
+</body>
+</html>
